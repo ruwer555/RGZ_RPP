@@ -4,7 +4,7 @@
 
 Учебное приложение: заявка на открытие счёта проходит путь от черновика до открытого счёта.
 
-Стек: Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Docker Compose, GitHub Actions.
+Стек: Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Docker Compose, GitHub Actions
 
 ## Запуск
 
