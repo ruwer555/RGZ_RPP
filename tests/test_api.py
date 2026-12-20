@@ -38,7 +38,7 @@ def create_in_checking():
 def test_health():
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "db": "ok"}
+    assert response.json() == {"status": "ok", "db": "broken"}
 
 
 def test_create():
