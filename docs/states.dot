@@ -1,0 +1,45 @@
+// UML-диаграмма состояний заявки на открытие счёта
+// Сборка картинки: dot -Tpng states.dot -o states.png
+digraph states {
+  graph [dpi=130, nodesep=0.7, ranksep=0.75, fontname="Liberation Sans"];
+  node [shape=box, style=rounded, fontname="Liberation Sans", fontsize=13, margin="0.2,0.1"];
+  edge [fontname="Liberation Sans", fontsize=10, arrowsize=0.8];
+
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.25];
+  end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.2];
+
+  draft      [label="draft\nЧерновик"];
+  on_review  [label="on_review\nПроверка менеджером"];
+  revision   [label="revision\nНа доработке"];
+  checking   [label="checking\nПараллельные проверки"];
+  signing    [label="signing\nПодписание договора"];
+  opening    [label="opening\nОткрытие счёта"];
+  opened     [label="opened\nСчёт открыт"];
+  rejected   [label="rejected\nОтказано"];
+  cancelled  [label="cancelled\nОтменена"];
+  expired    [label="expired\nЗакрыта по сроку"];
+
+  start -> draft [label=" create"];
+  draft -> on_review [label=" submit"];
+  on_review -> revision [label=" return_for_revision\n [comment заполнен]"];
+  revision -> on_review [label=" submit"];
+  on_review -> checking [label=" approve\n [documents_complete = true]"];
+
+  // У каждой стрелки две строки: переход вызывает та проверка, что завершилась последней
+  checking -> checking [label=" compliance_check [проверка бэк-офиса не выполнена]\n backoffice_check [проверка комплаенса не выполнена]"];
+  checking -> signing [label=" compliance_check [requisites_ok = true и risk_level ≠ high]\n backoffice_check [requisites_ok = true и risk_level ≠ high]"];
+  checking -> rejected [label=" compliance_check [обе готовы и (risk_level = high или requisites_ok = false)]\n backoffice_check [обе готовы и (risk_level = high или requisites_ok = false)]"];
+
+  signing -> opening [label=" sign"];
+  signing -> expired [label=" expire\n [прошло 14 дней]"];
+  opening -> opened [label=" open_account\n [account_number — 20 цифр]"];
+
+  draft -> cancelled [label=" cancel"];
+  revision -> cancelled [label=" cancel"];
+  signing -> cancelled [label=" cancel"];
+
+  opened -> end;
+  rejected -> end;
+  cancelled -> end;
+  expired -> end;
+}
